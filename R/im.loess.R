@@ -54,7 +54,8 @@
 #'
 #' @export
 im.loess <- function(x, y, n = 1000, span = 0.75, seed = NULL,
-                     one_to_one_line = FALSE, reg_line = FALSE) {
+                     one_to_one_line = FALSE, reg_line = FALSE,
+                     xlab = NULL, ylab = NULL) {
   stopifnot(terra::nlyr(x) == 1, terra::nlyr(y) == 1)
 
   if (!terra::compareGeom(x, y, stopOnError = FALSE)) {
@@ -62,7 +63,9 @@ im.loess <- function(x, y, n = 1000, span = 0.75, seed = NULL,
   }
 
   if (!is.null(seed)) set.seed(seed)
-
+  if (is.null(xlab)) xlab <- names(x)
+  if (is.null(ylab)) ylab <- names(y)
+  
   data <- terra::spatSample(
     c(x, y),
     size = n,
@@ -113,8 +116,8 @@ im.loess <- function(x, y, n = 1000, span = 0.75, seed = NULL,
       size = 4
     ) +
     ggplot2::labs(
-      x = names(x),
-      y = names(y),
+      x = xlab,
+      y = ylab,
       title = "Relationship between the two bands",
       subtitle = paste("Random sample of", nrow(data), "pixels"),
       color = NULL
