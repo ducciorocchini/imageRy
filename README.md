@@ -240,4 +240,4 @@ remotes::install_github("ducciorocchini/imageRy")
 
 ## Work in progress
 
-* im.loess() for comparing images. 
+* im.ggpairs() for comparing images in a pairs scatter. 
