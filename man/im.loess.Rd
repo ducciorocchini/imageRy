@@ -1,6 +1,3 @@
-Certo. Salvalo come `man/im.loess.Rd`:
-
-```rd
 \name{im.loess}
 \alias{im.loess}
 \title{Scatterplot with a LOESS Smooth for Two Raster Layers}
@@ -87,4 +84,4 @@ im.loess(
 
 \keyword{hplot}
 \keyword{spatial}
-```
+
