@@ -240,5 +240,6 @@ remotes::install_github("ducciorocchini/imageRy")
 
 ## Work in progress
 
-* im.ggpairs() for comparing images in a pairs scatter.
+* im.ggpairs() for comparing images in a pairs scatter
 * im.ggplot: various coloring schemes based on viridis
+* im.hexbin: hexagon binning of pixel data
