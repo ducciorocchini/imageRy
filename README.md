@@ -244,3 +244,4 @@ remotes::install_github("ducciorocchini/imageRy")
 * im.hexbin(): hexagon binning of pixel data
 * im.quantreg(): quantile regression
 * im.ggpairs()
+* CI argument in im.loess()
