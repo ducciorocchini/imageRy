@@ -240,6 +240,7 @@ remotes::install_github("ducciorocchini/imageRy")
 
 ## Work in progress
 
-* im.ggplot: various coloring schemes based on viridis
-* im.hexbin: hexagon binning of pixel data
-* im.quantreg: quantile regression
+* im.ggplot(): various coloring schemes based on viridis
+* im.hexbin(): hexagon binning of pixel data
+* im.quantreg(): quantile regression
+* im.ggpairs()
