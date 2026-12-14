@@ -116,4 +116,7 @@ https://dx.doi.org/10.5281/zenodo.23011866
 https://doi.org/10.5281/zenodo.23169103
 
 + Broadleaf Woodland - Sovicille, October 2026
-https://doi.org/OI 10.5281/zenodo.23300897
+https://doi.org/10.5281/zenodo.23300897
+
++ Buca delle Fate, November 2026
+https://doi.org/10.5281/zenodo.25194262
