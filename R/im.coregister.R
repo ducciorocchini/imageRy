@@ -52,15 +52,6 @@
 #'   \item{\code{ref_layer}}{The index of the reference layer.}
 #' }
 #' @export
-im.coregister <- function(input_image,
-                          ref_layer = 1,
-                          method = "pearson",
-                          max_shift = 20,
-                          n_sample = 10000,
-                          seed = NULL,
-                          plot = TRUE,
-                          report_stats = FALSE) {
-```
 im.coregister <- function(input_image, 
                           ref_layer = 1, # specify the layer to use as a fixed reference
                           method = "pearson", # coregistration method
