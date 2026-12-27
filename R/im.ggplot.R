@@ -31,23 +31,73 @@
 #' }
 #'
 #' @export
-im.ggplot <- function(input_image, layerfill = 1) {
-  # Convert raster to dataframe and create plot directly
-  if(!inherits(input_image, "SpatRaster")) {
+im.ggplot <- function(input_image,
+                      layerfill = 1, # layer to be displayed
+                      custom_colors = NULL) { # specify a color palette
+  
+  # Check input image
+  if (!inherits(input_image, "SpatRaster")) {
     stop("Input image should be a SpatRaster object.")
   }
   
-  if(!inherits(layerfill, "numeric")) {
-    stop("Input layer should be indicated with a number")
+  # Check layer
+  if (!is.numeric(layerfill) ||
+      length(layerfill) != 1 ||
+      !is.finite(layerfill) ||
+      layerfill %% 1 != 0 ||
+      layerfill < 1 ||
+      layerfill > terra::nlyr(input_image)) {
+    stop("layerfill must be a valid numeric layer index.")
   }
   
-  df <- as.data.frame(input_image, xy = TRUE)
+  # Build the data frame
+  df <- terra::as.data.frame(input_image, xy = TRUE)
+  
+  # Select layer
   layerfill <- colnames(df)[layerfill + 2]
   
-  print(
-    ggplot(df, 
-           aes(x = x, y = y, fill = !!sym(layerfill))) +
-      geom_raster(interpolate = TRUE) +
-      scale_fill_viridis(option = 'viridis')
-  )
+  # Basic plot
+  p <- ggplot2::ggplot(
+    df,
+    ggplot2::aes(
+      x = x,
+      y = y,
+      fill = !!rlang::sym(layerfill)
+    )
+  ) +
+    ggplot2::geom_raster(interpolate = TRUE)
+  
+  # Define colors
+  if (is.null(custom_colors)) {
+    
+    # Default viridis palette
+    p <- p +
+      ggplot2::scale_fill_viridis_c(
+        option = "viridis"
+      )
+    
+  } else {
+    
+    # Check custom colors
+    if (!is.character(custom_colors) ||
+        length(custom_colors) < 2 ||
+        anyNA(custom_colors)) {
+      stop("custom_colors must contain at least two valid colours.")
+    }
+    
+    tryCatch(
+      grDevices::col2rgb(custom_colors),
+      error = function(e) {
+        stop("custom_colors contains invalid colours.")
+      }
+    )
+    
+    # Apply custom color palette
+    p <- p +
+      ggplot2::scale_fill_gradientn(
+        colours = custom_colors
+      )
+  }
+  
+  return(p)
 }
